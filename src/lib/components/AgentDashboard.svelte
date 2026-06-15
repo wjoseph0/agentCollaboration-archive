@@ -11,33 +11,36 @@
 
 	onMount(async () => {
 		loading = true;
-		journeys = await pb.collection('journeys').getFullList(200, {
-			sort: '-updated',
-			expand: 'client'
-		});
-		pb.collection('journeys').subscribe('*', async () => {
+		try {
 			journeys = await pb.collection('journeys').getFullList(200, {
 				sort: '-updated',
 				expand: 'client'
 			});
-		});
-		deadlines = await pb.collection('deadlines').getFullList({
-			sort: '+due_date'
-		});
-		pb.collection('deadlines').subscribe('*', async function () {
+			pb.collection('journeys').subscribe('*', async () => {
+				journeys = await pb.collection('journeys').getFullList(200, {
+					sort: '-updated',
+					expand: 'client'
+				});
+			});
 			deadlines = await pb.collection('deadlines').getFullList({
 				sort: '+due_date'
 			});
-		});
-		files = await pb.collection('files').getFullList(200, {
-			sort: '-updated'
-		});
-		pb.collection('files').subscribe('*', async () => {
+			pb.collection('deadlines').subscribe('*', async function () {
+				deadlines = await pb.collection('deadlines').getFullList({
+					sort: '+due_date'
+				});
+			});
 			files = await pb.collection('files').getFullList(200, {
 				sort: '-updated'
 			});
-		});
-		loading = false;
+			pb.collection('files').subscribe('*', async () => {
+				files = await pb.collection('files').getFullList(200, {
+					sort: '-updated'
+				});
+			});
+		} finally {
+			loading = false;
+		}
 	});
 
 	onDestroy(async () => {

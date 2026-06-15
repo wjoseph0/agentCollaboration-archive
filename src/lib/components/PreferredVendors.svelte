@@ -1,6 +1,6 @@
 <script>
 	import { pb, currentUser } from '$lib/pocketbase';
-	import { onMount } from 'svelte';
+	import { onMount, onDestroy } from 'svelte';
 	import NewPreferredVendor from '$lib/components/NewPreferredVendor.svelte';
 
 	let vendors = [];
@@ -11,6 +11,10 @@
 		pb.collection('preferred_vendors').subscribe('*', async () => {
 			vendors = await pb.collection('preferred_vendors').getFullList();
 		});
+	});
+
+	onDestroy(() => {
+		pb.collection('preferred_vendors').unsubscribe();
 	});
 
 	const deleteVendor = async (vendor) => {
@@ -35,7 +39,7 @@
 					<h4 class="font-bold">{vendor.type}</h4>
 					<!-- svelte-ignore a11y-click-events-have-key-events -->
 					<!-- svelte-ignore a11y-no-static-element-interactions -->
-					<div class="hover:brightness-75 hover:cursor-pointer" on:click={deleteVendor(vendor)}>
+					<div class="hover:brightness-75 hover:cursor-pointer" on:click={() => deleteVendor(vendor)}>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							fill="none"

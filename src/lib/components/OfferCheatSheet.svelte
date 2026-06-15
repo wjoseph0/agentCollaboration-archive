@@ -56,6 +56,7 @@
 		radonTest: radonTest,
 		sellerClosingCostCredit: sellerClosingCostCredit,
 		homeWarranty: homeWarranty,
+		condo: condo,
 		condoFee: condoFee,
 		parking: parking,
 		storageUnit: storageUnit
