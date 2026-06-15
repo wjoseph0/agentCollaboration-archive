@@ -62,7 +62,7 @@
 					<div class="avatar">
 						<div class="w-24 md:w-32 rounded">
 							<img
-								src="https://wjoseph0.cloud/api/files/{$currentUser.collectionId}/{$currentUser.id}/{$currentUser.profilePic}"
+								src={pb.files.getUrl($currentUser, $currentUser.profilePic)}
 								alt="profile_photo"
 							/>
 						</div>
@@ -129,7 +129,7 @@
 				<div class="flex justify-center items-center gap-2 mt-5">
 					<img
 						class="w-20 md:w-32"
-						src="https://wjoseph0.cloud/api/files/{$currentUser.collectionId}/{$currentUser.id}/{$currentUser.teamLogo}"
+						src={pb.files.getUrl($currentUser, $currentUser.teamLogo)}
 						alt="Team Logo"
 					/>
 					<svg
@@ -146,7 +146,7 @@
 					</svg>
 					<img
 						class="w-20 md:w-32"
-						src="https://wjoseph0.cloud/api/files/{$currentUser.collectionId}/{$currentUser.id}/{$currentUser.brokerageLogo}"
+						src={pb.files.getUrl($currentUser, $currentUser.brokerageLogo)}
 						alt="Brokerage Logo"
 					/>
 				</div>
@@ -154,7 +154,7 @@
 				<div class="flex justify-center items-center gap-2 mt-5">
 					<img
 						class="w-20 md:w-32"
-						src="https://wjoseph0.cloud/api/files/{$currentUser.collectionId}/{$currentUser.id}/{$currentUser.brokerageLogo}"
+						src={pb.files.getUrl($currentUser, $currentUser.brokerageLogo)}
 						alt="Brokerage Logo"
 					/>
 				</div>

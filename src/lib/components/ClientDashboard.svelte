@@ -1,6 +1,6 @@
 <script>
 	import { pb, currentUser } from '$lib/pocketbase';
-	import { onMount } from 'svelte';
+	import { onMount, onDestroy } from 'svelte';
 	import OfferCheatSheet from '$lib/components/OfferCheatSheet.svelte';
 	import Deadlines from '$lib/components/Deadlines.svelte';
 
@@ -19,6 +19,10 @@
 				sort: '+due_date'
 			});
 		});
+	});
+
+	onDestroy(() => {
+		pb.collection('deadlines').unsubscribe();
 	});
 </script>
 

@@ -6,10 +6,11 @@ import {
 	STRIPE_SECRET_KEY,
 	STRIPE_WEBHOOK_SECRET
 } from '$env/static/private';
+import { POCKETBASE_URL } from '$lib/pocketbase';
 import dayjs from 'dayjs';
 
 export async function POST({ request }) {
-	const pb = new Pocketbase('https://wjoseph0.cloud');
+	const pb = new Pocketbase(POCKETBASE_URL);
 	const stripe = new Stripe(STRIPE_SECRET_KEY);
 	const endpointSecret = STRIPE_WEBHOOK_SECRET;
 	const payload = await request.text();

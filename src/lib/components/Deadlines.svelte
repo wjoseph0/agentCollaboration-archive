@@ -99,7 +99,7 @@
 								{#if $currentUser.isAgent}
 									<div
 										class="hover:brightness-75 hover:cursor-pointer"
-										on:click={deleteDeadline(deadline)}
+										on:click={() => deleteDeadline(deadline)}
 									>
 										<svg
 											xmlns="http://www.w3.org/2000/svg"
